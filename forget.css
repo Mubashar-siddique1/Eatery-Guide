@@ -1,0 +1,359 @@
+/* Forgot Password Page Styles */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.password-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 142, 142, 0.1) 100%);
+    z-index: -1;
+}
+
+.password-bg-circles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.password-bg-circles::before,
+.password-bg-circles::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 107, 107, 0.1);
+    animation: float 15s infinite linear;
+}
+
+.password-bg-circles::before {
+    top: -50px;
+    left: -50px;
+    animation-delay: 0s;
+}
+
+.password-bg-circles::after {
+    bottom: -50px;
+    right: -50px;
+    animation-delay: 3s;
+}
+
+.password-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.password-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+}
+
+.password-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.password-header .logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.password-header .logo span {
+    color: #ff6b6b;
+}
+
+.password-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.password-header p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 15px 15px 15px 40px;
+    font-size: 1rem;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    outline: none;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-bottom-color: #ff6b6b;
+}
+
+.form-group label {
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    font-size: 1rem;
+    color: #6c757d;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.form-group .underline {
+    position: absolute;
+    bottom: 0;
+    left: 40px;
+    width: 0;
+    height: 2px;
+    background-color: #ff6b6b;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus ~ label,
+.form-group input:valid ~ label {
+    top: -15px;
+    left: 40px;
+    font-size: 0.8rem;
+    color: #ff6b6b;
+}
+
+.form-group input:focus ~ .underline {
+    width: calc(100% - 40px);
+}
+
+.input-icon {
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus ~ .input-icon {
+    color: #ff6b6b;
+}
+
+.btn-reset {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    margin-top: 10px;
+}
+
+.btn-reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-reset:active {
+    transform: translateY(0);
+}
+
+.back-to-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.back-to-login a {
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-to-login:hover a,
+.back-to-login:hover {
+    color: #ff6b6b;
+}
+
+/* Success Message */
+.success-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+    transform: translateY(20px);
+}
+
+.success-message.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(40, 167, 69, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.success-icon i {
+    font-size: 2.5rem;
+    color: #28a745;
+}
+
+.success-message h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.success-message p {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.email-display {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.success-options {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-login {
+    padding: 10px 20px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-login:hover {
+    background-color: #ff5252;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn-resend {
+    padding: 10px 20px;
+    background-color: transparent;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-resend:hover {
+    background-color: rgba(255, 107, 107, 0.1);
+    transform: translateY(-3px);
+}
+
+/* Responsive Styles */
+@media (max-width: 576px) {
+    .password-container {
+        padding: 30px 20px;
+    }
+    
+    .password-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-group input {
+        padding-left: 35px;
+    }
+    
+    .input-icon {
+        left: 8px;
+    }
+    
+    .success-options {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    .btn-login,
+    .btn-resend {
+        width: 100%;
+    }
+}
